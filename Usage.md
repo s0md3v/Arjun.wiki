@@ -1,4 +1,4 @@
-#### Find parameters for a single endpoint
+#### Scanning a single URL
 
 To find `GET` parameters, you can simply do:
 
