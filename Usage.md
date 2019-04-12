@@ -43,6 +43,7 @@ This option will open your text editor (default is 'nano') and you can simply pa
 ![headers demo](https://image.ibb.co/jw5NgV/Screenshot-2018-10-27-18-45-32.png)
 
 If your operating system doesn't support this or you don't want to do this anyway, you can simply add headers from command line separated by `\n` as follows:
+
 `python3 arjun.py -u https://api.example.com/endpoint --post --headers "Accept-Language: en-US\nCookie: null"`
 
 > **Note:** Arjun uses `nano` as the default editor for the prompt but you can change it by tweaking `/core/prompt.py`.
