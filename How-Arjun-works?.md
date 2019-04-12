@@ -3,7 +3,7 @@ A request to the URL is made and the response length, plain-text length and resp
 If any HTML form is found in the response, Arjun extracts field names from it and adds it to parameter name list for further checking.
 
 #### Step #2
-A second request to the URL is made but this time, a randomly generated parameter (expected to be non-existent) name of 6 chars is added to the request to determine the behavior of the web application towards a non-existent parameter.\
+A second request to the URL is made but this time, a randomly generated parameter (expected to be non-existent) is added to the request to determine the behavior of the web application towards a non-existent parameter.\
 Number of reflections, response length, plain-text length and response code are stored for comparison in later steps.\
 These characteristics are also compared against the first request characteristics to determine what changes should be ignored to keep off false positives.
 
