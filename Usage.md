@@ -32,7 +32,7 @@ OR
 
 To include multiple parameters, use `&` to seperate them or pass them as a valid json object.
 
-#### JSON Output
+#### Saving output to a file
 You can save the result in a JSON format by using the `-o` as follows:
 
 `python3 arjun.py -u https://api.example.com/endpoint --get -o result.json`
