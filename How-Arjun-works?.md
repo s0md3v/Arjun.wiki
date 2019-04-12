@@ -8,8 +8,9 @@ Number of reflections, response length, plain-text length and response code are 
 These characteristics are also compared against the first request characteristics to determine what changes should be ignored to keep off false positives.
 
 #### Step #3
-A huge list of 25,980 parameters name list is loaded and divided into 25 different parts. All the parameter names of a part are sent in a single request with randomly generated values and hence total of 25 requests are made.\
-Responses of these requests are compared with the previous data and the parts which didn't cause any deviation in response are rejected.
+A huge list of 25,980 parameters name list is loaded and divided into 25 different parts. All the parameter names of a part are sent in a single request with randomly generated values and hence a total of 25 requests are made.\
+Responses of these requests are compared with the previous data and the parts which didn't cause any change in response are rejected.
 
 #### Step #4
-Every part which caused deviation in response is divided in two parts, the part which doesn't cause any change is rejected and part which caused change is further divided into two parts. This process is continued until there's just one or no parameters are left in each part. Empty parts are obviously rejected and the single parameter names are marked as valid.
+Every part which caused deviation in response is divided in two parts, and requests are made with each of them.\
+The part which doesn't cause any change is again rejected and part which caused change is further divided into two parts. This process is continued until there's just one or no parameters are left in each part. Empty parts are obviously rejected and the single parameter names are marked as valid.
