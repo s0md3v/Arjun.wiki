@@ -9,7 +9,7 @@ Similarly, use `--post` for `POST` and `--json` to look for `JSON` parameters.
 #### Scanning multiple URLs
 A list of URLs stored in a file can be test by using the `--urls` option as follows
 
-``python3 arjun.py --urls targets.txt --get`
+`python3 arjun.py --urls targets.txt --get`
 
 #### Multi-threading
 Arjun uses 2 threads by default but you can tune its performance according to your network connection and target allowance.
