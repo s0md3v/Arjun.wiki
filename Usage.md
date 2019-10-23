@@ -21,6 +21,11 @@ You can delay the request by using the `-d` option as follows:
 
 `python3 arjun.py  -u https://api.example.com/endpoint --get -d 2`
 
+#### Handling rate limits
+`--stable` switch sets the number of threads to `1` and introduces a random delay of 6 to 12 seconds between requests.
+
+`python3 arjun.py  -u https://api.example.com/endpoint --get --stable`
+
 #### Including persistent data
 Let's say you have an API key that you need to send with every request, to tell Arjun to do that you can use the `--include` option as follows:
 
