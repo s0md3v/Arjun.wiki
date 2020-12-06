@@ -1,70 +1,134 @@
-#### Scan a single URL
+### Scan a single URL
 
-To find `GET` parameters, you can simply do:
+Option: `-u`
 
-`python3 arjun.py -u https://api.example.com/endpoint -m GET`
+Run Arjun against a single URL.
 
-Similarly, use `-m POST` for `POST` and `-m JSON` to look for `JSON` parameters in POST request. Requests are `GET` by default.
+```
+python3 arjun.py -u https://api.example.com/endpoint
+```
 
-#### Import multiple targets
+### Specify HTTP method
 
-Arjun supports importing targe from BurpSuite log, simple text file and raw request files. To import any of these file types, specify the file's path with `-i` and Arjun will automatically detect the data type and import it.
+Option: `-m`
 
-`python3 arjun.py -i targets.txt`
+Arjun looks for `GET` method parameters by default. All available methods are: `GET/POST/JSON`
+
+```
+python3 arjun.py -u https://api.example.com/endpoint -m POST
+```
+
+### Import multiple targets
+
+Option: `-i`
+
+Arjun supports importing targe from BurpSuite log, simple text file and raw request files. Arjun can automatically identify the type of input file so you just need to specify the path.
+
+```
+python3 arjun.py -i targets.txt
+```
 
 > **Note:** Uncheck the "base64" option while exporting items in Burp Suite.
 
-#### Multi-threading
+### Multi-threading
+
+Option: `-t`
+
 Arjun uses 2 threads by default but you can tune its performance according to your network connection and target allowance.
 
-`python3 arjun.py -u https://api.example.com/endpoint -t 22`
+```
+python3 arjun.py -u https://api.example.com/endpoint -t 10
+```
 
-#### Delay between requests
-You can delay the request by using the `-d` option as follows:
+### Delay between requests
 
-`python3 arjun.py  -u https://api.example.com/endpoint -d 2`
+Option: `-d`
 
-#### Request timeout
-You can specify HTTP requests timeout with the `-T` option as follows:
+You can delay the request by using the `-d` option but it will also set the number of threads to `1`.
 
-`python3 arjun.py  -u https://api.example.com/endpoint -T 10`
+```
+python3 arjun.py  -u https://api.example.com/endpoint -d 2
+```
 
-#### Handle rate limits
-`--stable` switch sets the number of threads to `1` and introduces a random delay of 6 to 12 seconds between requests.
+### Request timeout
 
-`python3 arjun.py  -u https://api.example.com/endpoint --stable`
+Option: `-T`
 
-#### Include persistent data
+You can specify the timeout for HTTP requests with the `-T` option, default is `15`.
+
+```
+python3 arjun.py  -u https://api.example.com/endpoint -T 10
+```
+
+### Handle rate limits
+
+Option: `--stable`
+
+`--stable` sets the number of threads to `1` and introduces a random delay of 6 to 12 seconds between requests.
+
+```
+python3 arjun.py  -u https://api.example.com/endpoint --stable
+```
+
+### Include persistent data
+
+Option: `--include`
+
 Let's say you have an API key that you need to send with every request, to tell Arjun to do that you can use the `--include` option as follows:
 
-`python3 arjun.py  -u https://api.example.com/endpoint --include 'api_key=xxxxx'`
+```
+python3 arjun.py  -u https://api.example.com/endpoint --include 'api_key=xxxxx'
+```
 
 OR
 
-`python3 arjun.py  -u https://api.example.com/endpoint --include '{"api_key":"xxxxx"}'`
+```
+python3 arjun.py  -u https://api.example.com/endpoint --include '{"api_key":"xxxxx"}'
+```
 
 To include multiple parameters, use `&` to separate them or pass them as a valid JSON object.
 
-#### Save output to a file
-You can save the result in a JSON format by using the `-o` as follows:
+### Save output to a file
 
-`python3 arjun.py -u https://api.example.com/endpoint -o result.json`
+Option: `-o`
 
-#### Control query/chunk size
+You can save the result in JSON format to file by using the `-o` as follows:
+
+```
+python3 arjun.py -u https://api.example.com/endpoint -o result.json
+```
+
+### Control query/chunk size
+
+Option: `-c`
+
 By default, Arjun includes 500 parameters in the request which can sometimes exceed the maximum URL length limit for some servers. You can handle such cases with the `-c` option by specifying the number of parameters to be sent at once.
 
-`python3 arjun.py -u https://api.example.com/endpoint -c 250`
+```
+python3 arjun.py -u https://api.example.com/endpoint -c 250
+```
 
-#### Collect parameter names from passive source
+### Collect parameter names from passive source
+
+Option: `--passive`
 
 You can collect parameter names for a domain (not subdomain) from CommonCrawl, Open Threat Exchange and WaybackMachine and check if they exist on your targets.
 
-`python3 arjun.py https://api.example.com/endpoint --passive example.com`
+```
+python3 arjun.py https://api.example.com/endpoint --passive example.com
+```
 
-#### Use custom HTTP Headers
+If you want to use the domain from the target URL, use `--passive -`. It only works for a single target. 
+
+### Use custom HTTP Headers
+
+Option: `--headers`
+
 You can simply add custom headers from command line separated by `\n` as follows:
 
-`python3 arjun.py -u https://api.example.com/endpoint --headers "Accept-Language: en-US\nCookie: null"`
+```
+python3 arjun.py -u https://api.example.com/endpoint --headers "Accept-Language: en-US\nCookie: null"
+```
 
 Using the `--headers` option without any argument will open your text editor (default is 'nano') and you can simply paste your HTTP headers there and press `Ctrl + S` to save.
 
