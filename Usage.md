@@ -12,6 +12,8 @@ Arjun supports importing targe from BurpSuite log, simple text file and raw requ
 
 `python3 arjun.py -i targets.txt`
 
+> **Note:** Uncheck the "base64" option while exporting items in Burp Suite.
+
 #### Multi-threading
 Arjun uses 2 threads by default but you can tune its performance according to your network connection and target allowance.
 
