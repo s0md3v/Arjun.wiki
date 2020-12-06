@@ -55,6 +55,10 @@ By default, Arjun includes 500 parameters in the request which can sometimes exc
 
 #### Collect parameter names from passive source
 
+You can collect parameter names for a domain (not subdomain) from CommonCrawl, Open Threat Exchange and WaybackMachine and check if they exist on your targets.
+
+`python3 arjun.py https://api.example.com/endpoint --passive example.com`
+
 #### Use custom HTTP Headers
 You can simply add custom headers from command line separated by `\n` as follows:
 
