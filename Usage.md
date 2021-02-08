@@ -12,23 +12,47 @@ python3 arjun.py -u https://api.example.com/endpoint
 
 Option: `-m`
 
-Arjun looks for `GET` method parameters by default. All available methods are: `GET/POST/JSON`
+Arjun looks for `GET` method parameters by default. All available methods are: `GET/POST/JSON/XML`
 
 ```
 python3 arjun.py -u https://api.example.com/endpoint -m POST
 ```
 
-### Import multiple targets
+### Import targets
 
 Option: `-i`
 
-Arjun supports importing targe from BurpSuite log, simple text file and raw request files. Arjun can automatically identify the type of input file so you just need to specify the path.
+Arjun supports importing targets from BurpSuite, simple text file and raw request files. Arjun can automatically identify the type of input file so you just need to specify the path.
 
 ```
 python3 arjun.py -i targets.txt
 ```
 
 > **Note:** Uncheck the "base64" option while exporting items in Burp Suite.
+
+### Export targets
+
+Option: `-oJ/-oB/-oT`
+
+You can export the result to BurpSuite or a txt/JSON file by using the respective option.
+
+```
+python3 arjun.py -u https://api.example.com/endpoint -oJ result.json
+```
+
+```
+-oJ result.json
+-oT result.txt
+-oB 127.0.0.1:8080
+```
+
+### Specify injection point
+
+Arjun can detect parameters in a specified location when using `JSON` or `XML` method parameters by default. All available methods are: `GET/POST/JSON/XML`
+
+```
+python3 arjun.py -u https://api.example.com/endpoint -m POST
+```
 
 ### Multi-threading
 
@@ -87,16 +111,6 @@ python3 arjun.py  -u https://api.example.com/endpoint --include '{"api_key":"xxx
 ```
 
 To include multiple parameters, use `&` to separate them or pass them as a valid JSON object.
-
-### Save output to a file
-
-Option: `-o`
-
-You can save the result in JSON format to file by using the `-o` as follows:
-
-```
-python3 arjun.py -u https://api.example.com/endpoint -o result.json
-```
 
 ### Control query/chunk size
 
