@@ -57,7 +57,7 @@ python3 arjun.py -u https://api.example.com/endpoint -m JSON --include='{"root":
 OR
 
 ```
-python3 arjun.py -u https://api.example.com/endpoint -m XML
+python3 arjun.py -u https://api.example.com/endpoint -m XML --include='<?xml><root>$arjun$</root>'
 ```
 
 ### Multi-threading
