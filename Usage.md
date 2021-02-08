@@ -5,7 +5,7 @@ Option: `-u`
 Run Arjun against a single URL.
 
 ```
-python3 arjun.py -u https://api.example.com/endpoint
+arjun -u https://api.example.com/endpoint
 ```
 
 ### Specify HTTP method
@@ -15,7 +15,7 @@ Option: `-m`
 Arjun looks for `GET` method parameters by default. All available methods are: `GET/POST/JSON/XML`
 
 ```
-python3 arjun.py -u https://api.example.com/endpoint -m POST
+arjun -u https://api.example.com/endpoint -m POST
 ```
 
 ### Import targets
@@ -25,7 +25,7 @@ Option: `-i`
 Arjun supports importing targets from BurpSuite, simple text file and raw request files. Arjun can automatically identify the type of input file so you just need to specify the path.
 
 ```
-python3 arjun.py -i targets.txt
+arjun -i targets.txt
 ```
 
 > **Note:** Uncheck the "base64" option while exporting items in Burp Suite.
@@ -37,7 +37,7 @@ Option: `-oJ/-oB/-oT`
 You can export the result to BurpSuite or a txt/JSON file by using the respective option.
 
 ```
-python3 arjun.py -u https://api.example.com/endpoint -oJ result.json
+arjun -u https://api.example.com/endpoint -oJ result.json
 ```
 
 ```
@@ -51,13 +51,13 @@ python3 arjun.py -u https://api.example.com/endpoint -oJ result.json
 Arjun can detect parameters in a specified location when using `JSON` or `XML` method parameters by default. All available methods are: `GET/POST/JSON/XML`
 
 ```
-python3 arjun.py -u https://api.example.com/endpoint -m JSON --include='{"root":{"a":"b",$arjun$}}'
+arjun -u https://api.example.com/endpoint -m JSON --include='{"root":{"a":"b",$arjun$}}'
 ```
 
 OR
 
 ```
-python3 arjun.py -u https://api.example.com/endpoint -m XML --include='<?xml><root>$arjun$</root>'
+arjun -u https://api.example.com/endpoint -m XML --include='<?xml><root>$arjun$</root>'
 ```
 
 ### Multi-threading
@@ -67,7 +67,7 @@ Option: `-t`
 Arjun uses 2 threads by default but you can tune its performance according to your network connection and target allowance.
 
 ```
-python3 arjun.py -u https://api.example.com/endpoint -t 10
+arjun -u https://api.example.com/endpoint -t 10
 ```
 
 ### Delay between requests
@@ -77,7 +77,7 @@ Option: `-d`
 You can delay the request by using the `-d` option but it will also set the number of threads to `1`.
 
 ```
-python3 arjun.py  -u https://api.example.com/endpoint -d 2
+arjun  -u https://api.example.com/endpoint -d 2
 ```
 
 ### Request timeout
@@ -87,7 +87,7 @@ Option: `-T`
 You can specify the timeout for HTTP requests with the `-T` option, default is `15`.
 
 ```
-python3 arjun.py  -u https://api.example.com/endpoint -T 10
+arjun  -u https://api.example.com/endpoint -T 10
 ```
 
 ### Handle rate limits
@@ -97,7 +97,7 @@ Option: `--stable`
 `--stable` sets the number of threads to `1` and introduces a random delay of 6 to 12 seconds between requests.
 
 ```
-python3 arjun.py  -u https://api.example.com/endpoint --stable
+arjun  -u https://api.example.com/endpoint --stable
 ```
 
 ### Include persistent data
@@ -107,13 +107,13 @@ Option: `--include`
 Let's say you have an API key that you need to send with every request, to tell Arjun to do that you can use the `--include` option as follows:
 
 ```
-python3 arjun.py  -u https://api.example.com/endpoint --include 'api_key=xxxxx'
+arjun  -u https://api.example.com/endpoint --include 'api_key=xxxxx'
 ```
 
 OR
 
 ```
-python3 arjun.py  -u https://api.example.com/endpoint --include '{"api_key":"xxxxx"}'
+arjun  -u https://api.example.com/endpoint --include '{"api_key":"xxxxx"}'
 ```
 
 To include multiple parameters, use `&` to separate them or pass them as a valid JSON object.
@@ -125,7 +125,7 @@ Option: `-c`
 By default, Arjun includes 500 parameters in the request which can sometimes exceed the maximum URL length limit for some servers. You can handle such cases with the `-c` option by specifying the number of parameters to be sent at once.
 
 ```
-python3 arjun.py -u https://api.example.com/endpoint -c 250
+arjun -u https://api.example.com/endpoint -c 250
 ```
 
 ### Collect parameter names from passive source
@@ -135,7 +135,7 @@ Option: `--passive`
 You can collect parameter names for a domain (not subdomain) from CommonCrawl, Open Threat Exchange and WaybackMachine and check if they exist on your targets.
 
 ```
-python3 arjun.py https://api.example.com/endpoint --passive example.com
+arjun https://api.example.com/endpoint --passive example.com
 ```
 
 If you want to use the domain from the target URL, use `--passive -`. It only works for a single target. 
@@ -147,7 +147,7 @@ Option: `--headers`
 You can simply add custom headers from command line separated by `\n` as follows:
 
 ```
-python3 arjun.py -u https://api.example.com/endpoint --headers "Accept-Language: en-US\nCookie: null"
+arjun -u https://api.example.com/endpoint --headers "Accept-Language: en-US\nCookie: null"
 ```
 
 Using the `--headers` option without any argument will open your text editor (default is 'nano') and you can simply paste your HTTP headers there and press `Ctrl + S` to save.
