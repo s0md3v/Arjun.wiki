@@ -30,7 +30,7 @@ python3 arjun.py -i targets.txt
 
 > **Note:** Uncheck the "base64" option while exporting items in Burp Suite.
 
-### Export targets
+### Export result
 
 Option: `-oJ/-oB/-oT`
 
@@ -51,7 +51,13 @@ python3 arjun.py -u https://api.example.com/endpoint -oJ result.json
 Arjun can detect parameters in a specified location when using `JSON` or `XML` method parameters by default. All available methods are: `GET/POST/JSON/XML`
 
 ```
-python3 arjun.py -u https://api.example.com/endpoint -m POST
+python3 arjun.py -u https://api.example.com/endpoint -m JSON --include='{"root":{"a":"b",$arjun$}}'
+```
+
+OR
+
+```
+python3 arjun.py -u https://api.example.com/endpoint -m XML
 ```
 
 ### Multi-threading
