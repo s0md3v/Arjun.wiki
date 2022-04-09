@@ -128,6 +128,16 @@ By default, Arjun includes 500 parameters in the request which can sometimes exc
 arjun -u https://api.example.com/endpoint -c 250
 ```
 
+### Disable redirects
+
+Option: `--disable-redirects`
+
+This switch will prevent Arjun to follow redirects on the target URL. It is recommended to use it only when you know what you are doing.
+
+```
+arjun -u https://api.example.com/redirects_to_api2 --disable-redirects
+```
+
 ### Collect parameter names from passive source
 
 Option: `--passive`
