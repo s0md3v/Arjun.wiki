@@ -17,6 +17,7 @@
 - [HTTP request timeout](https://github.com/s0md3v/Arjun/wiki/Usage#request-timeout)
 - [Delay between requests](https://github.com/s0md3v/Arjun/wiki/Usage#delay-between-requests)
 - [Handle rate limits](https://github.com/s0md3v/Arjun/wiki/Usage#handle-rate-limits)
+- [Disable redirects](https://github.com/s0md3v/Arjun/wiki/Usage#disable-redirects)
 - [Control query/chunk size](https://github.com/s0md3v/Arjun/wiki/Usage#control-querychunk-size)
 
 ## [How Arjun Works?](https://github.com/s0md3v/Arjun/wiki/How-Arjun-works%3F)
