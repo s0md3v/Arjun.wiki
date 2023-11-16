@@ -118,6 +118,16 @@ arjun  -u https://api.example.com/endpoint --include '{"api_key":"xxxxx"}'
 
 To include multiple parameters, use `&` to separate them or pass them as a valid JSON object.
 
+### Custom wordlist
+
+Option: `-w`
+
+You can specify the path to your own wordlist with this option. Arjun comes with 3 word-lists out-of-the-box which can be used as `-w small|medium|large`, self-explanatory.
+
+```
+arjun -u https://api.example.com/endpoint -w /path/to/wordlist.txt
+```
+
 ### Control query/chunk size
 
 Option: `-c`
