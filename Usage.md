@@ -97,7 +97,17 @@ Option: `--stable`
 `--stable` sets the number of threads to `1` and introduces a random delay of 6 to 12 seconds between requests.
 
 ```
-arjun  -u https://api.example.com/endpoint --stable
+arjun -u https://api.example.com/endpoint --stable
+```
+
+### Specify rate limit
+
+Option: `--ratelimit`
+
+You can specify requests/sec with `--ratelimit`.
+
+```
+arjun -u https://api.example.com/endpoint --ratelimit 2
 ```
 
 ### Include persistent data
@@ -159,6 +169,17 @@ arjun https://api.example.com/endpoint --passive example.com
 ```
 
 If you want to use the domain from the target URL, use `--passive -`. It only works for a single target. 
+
+
+### Specify casing style
+
+Option: `--casing`
+
+For detailed explanation and list of supported casing style, see: [https://github.com/s0md3v/wl](https://github.com/s0md3v/wl)
+
+```
+arjun -u https://api.example.com/endpoint --casing foo_bar
+```
 
 ### Use custom HTTP Headers
 
